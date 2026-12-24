@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="7.0" prefWidth="420.0" styleClass="dialog-card"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelaspvd.miniperpus.controller.LokasiFormController">
+    <padding>
+        <Insets bottom="22.0" left="22.0" right="22.0" top="22.0" />
+    </padding>
+    <children>
+        <Label fx:id="lblJudulForm" styleClass="dialog-title" text="Tambah Lokasi" />
+
+        <Label style="-fx-font-weight: bold;" text="Nama Lokasi" />
+        <TextField fx:id="txtNamaLokasi" promptText="contoh: Balai Desa Sukamaju" />
+        <Label fx:id="lblNamaError" styleClass="error-label" />
+
+        <Label style="-fx-font-weight: bold;" text="Desa / Kelurahan" />
+        <TextField fx:id="txtDesa" promptText="contoh: Sukamaju" />
+        <Label fx:id="lblDesaError" styleClass="error-label" />
+
+        <Label style="-fx-font-weight: bold;" text="Kecamatan" />
+        <TextField fx:id="txtKecamatan" promptText="contoh: Cibeber" />
+        <Label fx:id="lblKecamatanError" styleClass="error-label" />
+
+        <Label style="-fx-font-weight: bold;" text="Kontak / Penanggung Jawab" />
+        <TextField fx:id="txtKontak" promptText="contoh: Pak Darto (0812-...)" />
+        <Label fx:id="lblKontakError" styleClass="error-label" />
+
+        <HBox alignment="CENTER_RIGHT" spacing="8.0">
+            <VBox.margin>
+                <Insets top="8.0" />
+            </VBox.margin>
+            <children>
+                <Button cancelButton="true" onAction="#onBatal" styleClass="btn-secondary" text="Batal" />
+                <Button defaultButton="true" onAction="#onSimpan" styleClass="btn-primary" text="Simpan" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

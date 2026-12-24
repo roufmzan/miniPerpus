@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="scroll-pane"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelaspvd.miniperpus.controller.BerandaController">
+    <content>
+        <VBox spacing="16.0" styleClass="page-container">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="lblSapaan" styleClass="page-title" text="Halo!" />
+                                <Label fx:id="lblTanggal" styleClass="page-subtitle" text="-" />
+                            </children>
+                        </VBox>
+                        <Button onAction="#muatRingkasan" styleClass="btn-secondary" text="Muat Ulang" />
+                    </children>
+                </HBox>
+
+                <!-- Empat kartu angka ringkasan -->
+                <HBox spacing="12.0">
+                    <children>
+                        <VBox spacing="4.0" styleClass="stat-card, stat-blue" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="lblJudul" styleClass="stat-value" text="0" />
+                                <Label styleClass="stat-label" text="Judul buku" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card, stat-green" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="lblStok" styleClass="stat-value" text="0" />
+                                <Label styleClass="stat-label" text="Eksemplar tersedia" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card, stat-amber" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="lblDipinjam" styleClass="stat-value" text="0" />
+                                <Label styleClass="stat-label" text="Sedang dipinjam" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="stat-card, stat-red" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="lblTerlambat" styleClass="stat-value" text="0" />
+                                <Label styleClass="stat-label" text="Terlambat kembali" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <!-- Informasi Jadwal Kunjungan -->
+                <VBox spacing="10.0" styleClass="card">
+                    <children>
+                        <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"
+                               text="Ringkasan Kunjungan Mobil Perpustakaan" />
+                        <Separator />
+                        <GridPane hgap="16.0" vgap="10.0">
+                            <children>
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #475569;"
+                                       text="Kunjungan hari ini:" />
+                                <Label fx:id="lblHariIni" style="-fx-font-weight: bold; -fx-text-fill: #1e3a8a;"
+                                       text="-" wrapText="true" GridPane.columnIndex="1" />
+                                <Label style="-fx-font-weight: bold; -fx-text-fill: #475569;"
+                                       text="Kunjungan berikutnya:" GridPane.rowIndex="1" />
+                                <Label fx:id="lblBerikut" style="-fx-text-fill: #0f172a;"
+                                       text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <!-- Akses Cepat -->
+                <VBox spacing="10.0" styleClass="card">
+                    <children>
+                        <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"
+                               text="Akses Cepat Layanan" />
+                        <FlowPane hgap="10.0" vgap="10.0">
+                            <children>
+                                <Button onAction="#onCepatPeminjaman" styleClass="btn-primary"
+                                        text="Catat Peminjaman / Pengembalian" />
+                                <Button onAction="#onCepatKunjungan" styleClass="btn-secondary"
+                                        text="Kelola Jadwal Kunjungan" />
+                                <Button onAction="#onCepatAnggota" styleClass="btn-secondary"
+                                        text="Daftarkan Anggota Warga" />
+                                <Button onAction="#onCepatLaporanLokasi" styleClass="btn-secondary"
+                                        text="Lihat Laporan per Lokasi" />
+                            </children>
+                        </FlowPane>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </content>
+</ScrollPane>

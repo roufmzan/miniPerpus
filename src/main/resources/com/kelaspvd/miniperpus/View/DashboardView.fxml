@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" prefHeight="700.0" prefWidth="1180.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.kelaspvd.miniperpus.controller.DashboardController">
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem onAction="#onBeranda" text="Beranda" />
+                        <MenuItem onAction="#onGantiPassword" text="Ganti Password" />
+                        <MenuItem onAction="#onLogout" text="Logout" />
+                        <SeparatorMenuItem />
+                        <MenuItem onAction="#onKeluar" text="Keluar" />
+                    </items>
+                </Menu>
+                <Menu text="Data Master">
+                    <items>
+                        <MenuItem onAction="#onDataBuku" text="Data Buku" />
+                        <MenuItem onAction="#onDataAnggota" text="Data Anggota" />
+                        <!-- Khusus admin (Tugas 15 No. 1 & Pertemuan 14) -->
+                        <MenuItem fx:id="menuDataLokasi" onAction="#onDataLokasi" text="Data Lokasi" />
+                        <MenuItem fx:id="menuDataUser" onAction="#onDataUser" text="Data User" />
+                    </items>
+                </Menu>
+                <Menu text="Layanan Keliling">
+                    <items>
+                        <MenuItem onAction="#onKunjungan" text="Jadwal Kunjungan" />
+                        <MenuItem onAction="#onPeminjaman" text="Peminjaman dan Pengembalian" />
+                    </items>
+                </Menu>
+                <Menu text="Laporan">
+                    <items>
+                        <MenuItem onAction="#onLaporan" text="Laporan Peminjaman" />
+                        <MenuItem onAction="#onLaporanLokasi" text="Laporan per Lokasi" />
+                        <MenuItem fx:id="menuLogAktivitas" onAction="#onLogAktivitas" text="Log Aktivitas" />
+                    </items>
+                </Menu>
+                <Menu text="Bantuan">
+                    <items>
+                        <MenuItem onAction="#onTentang" text="Tentang" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox spacing="4.0" styleClass="sidebar">
+            <children>
+                <VBox spacing="4.0">
+                    <padding>
+                        <Insets bottom="12.0" left="8.0" right="8.0" top="4.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="sidebar-brand" text="Mini Perpustakaan" />
+                        <Label styleClass="sidebar-subbrand" text="Sistem Layanan Keliling" />
+                        <Label fx:id="lblRoleBadge" styleClass="role-pill-admin" text="ADMIN">
+                            <VBox.margin>
+                                <Insets top="6.0" />
+                            </VBox.margin>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <Separator style="-fx-opacity: 0.18;" />
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            styleClass="scroll-pane" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label styleClass="sidebar-section" text="UTAMA" />
+                                <Button fx:id="btnNavBeranda" maxWidth="Infinity"
+                                        onAction="#onBeranda" styleClass="nav-btn" text="Beranda" />
+
+                                <Label styleClass="sidebar-section" text="LAYANAN KELILING" />
+                                <Button fx:id="btnNavKunjungan" maxWidth="Infinity"
+                                        onAction="#onKunjungan" styleClass="nav-btn" text="Jadwal Kunjungan" />
+                                <Button fx:id="btnNavPeminjaman" maxWidth="Infinity"
+                                        onAction="#onPeminjaman" styleClass="nav-btn" text="Peminjaman &amp; Kembali" />
+
+                                <Label styleClass="sidebar-section" text="DATA MASTER" />
+                                <Button fx:id="btnNavBuku" maxWidth="Infinity"
+                                        onAction="#onDataBuku" styleClass="nav-btn" text="Data Buku" />
+                                <Button fx:id="btnNavAnggota" maxWidth="Infinity"
+                                        onAction="#onDataAnggota" styleClass="nav-btn" text="Data Anggota" />
+                                <Button fx:id="btnNavLokasi" maxWidth="Infinity"
+                                        onAction="#onDataLokasi" styleClass="nav-btn" text="Data Lokasi" />
+                                <Button fx:id="btnNavUser" maxWidth="Infinity"
+                                        onAction="#onDataUser" styleClass="nav-btn" text="Data User" />
+
+                                <Label styleClass="sidebar-section" text="LAPORAN &amp; AUDIT" />
+                                <Button fx:id="btnNavLaporan" maxWidth="Infinity"
+                                        onAction="#onLaporan" styleClass="nav-btn" text="Laporan Peminjaman" />
+                                <Button fx:id="btnNavLaporanLokasi" maxWidth="Infinity"
+                                        onAction="#onLaporanLokasi" styleClass="nav-btn" text="Laporan per Lokasi" />
+                                <Button fx:id="btnNavLog" maxWidth="Infinity"
+                                        onAction="#onLogAktivitas" styleClass="nav-btn" text="Log Aktivitas" />
+                            </children>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <Separator style="-fx-opacity: 0.18;" />
+
+                <VBox spacing="4.0">
+                    <padding>
+                        <Insets top="6.0" />
+                    </padding>
+                    <children>
+                        <Button maxWidth="Infinity" onAction="#onGantiPassword"
+                                styleClass="nav-btn" text="Ganti Password" />
+                        <Button maxWidth="Infinity" onAction="#onLogout"
+                                styleClass="nav-btn" text="Logout" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="status-bar">
+            <children>
+                <Label fx:id="lblStatus" style="-fx-font-weight: bold; -fx-text-fill: #334155;" text="Siap." />
+                <Label fx:id="lblMode" styleClass="mode-badge-sim" text="Mode Simulasi" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblIdle" style="-fx-text-fill: #64748b; -fx-font-size: 11.5px;"
+                       text="Auto-logout: 10:00" />
+                <Separator orientation="VERTICAL" />
+                <Label fx:id="lblUser" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;"
+                       text="Masuk sebagai: -" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

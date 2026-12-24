@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="14.0" styleClass="page-container"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelaspvd.miniperpus.controller.KunjunganController">
+    <children>
+        <VBox spacing="2.0">
+            <children>
+                <Label styleClass="page-title" text="Jadwal Kunjungan Perpustakaan Keliling" />
+                <Label styleClass="page-subtitle"
+                       text="Atur rute kunjungan mobil perpustakaan ke balai desa, sekolah, atau posyandu." />
+            </children>
+        </VBox>
+
+        <VBox spacing="8.0" styleClass="card">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label style="-fx-font-weight: bold;" text="Lokasi:" />
+                        <ComboBox fx:id="cmbLokasi" prefWidth="280.0" promptText="Pilih lokasi kunjungan"
+                                  HBox.hgrow="ALWAYS" />
+                        <Label style="-fx-font-weight: bold;" text="Tanggal:" />
+                        <DatePicker fx:id="dpTanggal" prefWidth="150.0" promptText="Pilih tanggal" />
+                        <Button onAction="#onTambah" styleClass="btn-primary" text="+ Tambah Jadwal" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblError" styleClass="error-label" />
+            </children>
+        </VBox>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label style="-fx-font-weight: bold;" text="Filter Status:" />
+                <ComboBox fx:id="cmbFilterStatus" onAction="#onFilterStatus" prefWidth="160.0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#muatData" styleClass="btn-secondary" text="Muat Ulang" />
+            </children>
+        </HBox>
+
+        <TableView fx:id="tblKunjungan" VBox.vgrow="ALWAYS">
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+            </columnResizePolicy>
+            <columns>
+                <TableColumn fx:id="colTanggal" prefWidth="120.0" text="Tanggal" />
+                <TableColumn fx:id="colLokasi" prefWidth="230.0" text="Lokasi" />
+                <TableColumn fx:id="colDesa" prefWidth="160.0" text="Desa/Kelurahan" />
+                <TableColumn fx:id="colPetugas" prefWidth="170.0" text="Petugas" />
+                <TableColumn fx:id="colStatus" prefWidth="120.0" text="Status" />
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Button onAction="#onSelesai" styleClass="btn-success" text="Tandai Selesai" />
+                <Button onAction="#onBatal" styleClass="btn-danger" text="Batalkan Jadwal" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label fx:id="lblInfo" style="-fx-font-weight: bold; -fx-text-fill: #475569;"
+                       text="Jumlah jadwal: 0" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

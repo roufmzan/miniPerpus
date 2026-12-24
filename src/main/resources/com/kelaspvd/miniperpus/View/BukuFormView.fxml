@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="7.0" prefWidth="420.0" styleClass="dialog-card"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelaspvd.miniperpus.controller.BukuFormController">
+    <padding>
+        <Insets bottom="22.0" left="22.0" right="22.0" top="22.0" />
+    </padding>
+    <children>
+        <Label fx:id="lblJudulForm" styleClass="dialog-title" text="Tambah Buku" />
+
+        <Label style="-fx-font-weight: bold;" text="Kode Buku" />
+        <TextField fx:id="txtKode" promptText="contoh: BK009" />
+        <Label fx:id="lblKodeError" styleClass="error-label" />
+
+        <Label style="-fx-font-weight: bold;" text="Judul Buku" />
+        <TextField fx:id="txtJudul" promptText="masukkan judul buku" />
+        <Label fx:id="lblJudulError" styleClass="error-label" />
+
+        <Label style="-fx-font-weight: bold;" text="Pengarang" />
+        <TextField fx:id="txtPengarang" promptText="nama pengarang" />
+        <Label fx:id="lblPengarangError" styleClass="error-label" />
+
+        <HBox spacing="12.0">
+            <children>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-font-weight: bold;" text="Tahun Terbit" />
+                        <TextField fx:id="txtTahun" promptText="contoh: 2024" />
+                        <Label fx:id="lblTahunError" styleClass="error-label" />
+                    </children>
+                </VBox>
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label style="-fx-font-weight: bold;" text="Stok Eksemplar" />
+                        <TextField fx:id="txtStok" promptText="contoh: 5" />
+                        <Label fx:id="lblStokError" styleClass="error-label" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="8.0">
+            <VBox.margin>
+                <Insets top="8.0" />
+            </VBox.margin>
+            <children>
+                <Button cancelButton="true" onAction="#onBatal" styleClass="btn-secondary" text="Batal" />
+                <Button defaultButton="true" onAction="#onSimpan" styleClass="btn-primary" text="Simpan" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

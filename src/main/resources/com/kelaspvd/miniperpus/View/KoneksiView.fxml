@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10.0" prefWidth="440.0" styleClass="dialog-card"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.kelaspvd.miniperpus.controller.KoneksiController">
+    <padding>
+        <Insets bottom="22.0" left="22.0" right="22.0" top="22.0" />
+    </padding>
+    <children>
+        <Label text="Pengaturan Koneksi Database" styleClass="dialog-title" />
+        <Label fx:id="lblPesan" wrapText="true" minHeight="36.0" styleClass="error-label" />
+
+        <Label text="Alamat server dan port MySQL" />
+        <HBox spacing="8.0">
+            <children>
+                <TextField fx:id="txtHost" promptText="localhost" HBox.hgrow="ALWAYS" />
+                <TextField fx:id="txtPort" prefWidth="85.0" promptText="3306" />
+            </children>
+        </HBox>
+
+        <Label text="User MySQL" />
+        <TextField fx:id="txtUser" promptText="root / perpus_app" />
+
+        <Label text="Password MySQL" />
+        <PasswordField fx:id="txtPassword" promptText="kosongkan jika tanpa password" />
+
+        <Separator />
+
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <children>
+                <Button onAction="#onModeSimulasi" styleClass="btn-secondary"
+                        text="Mode Simulasi (Offline)" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button cancelButton="true" onAction="#onBatal" styleClass="btn-secondary"
+                        text="Batal" />
+                <Button defaultButton="true" onAction="#onSambungkan" styleClass="btn-primary"
+                        text="Sambungkan" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
